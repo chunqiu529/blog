@@ -1,0 +1,59 @@
+---
+/**
+ * 文章详情页
+ * 每篇 src/content/posts/*.md 会自动生成一个 /posts/<文件名>/ 页面
+ */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TagList from '../../components/TagList.astro';
+import { formatDate, getReadingTime, isoDate } from '../../utils/post';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) =>
+    import.meta.env.PROD ? !data.draft : true
+  );
+
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const minutes = getReadingTime(post.body);
+---
+
+<BaseLayout title={title} description={description}>
+  <article>
+    <header class="post-header">
+      <h1>{title}</h1>
+
+      <div class="post-meta">
+        <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+        <span class="meta-sep">·</span>
+        <span>{minutes} 分钟阅读</span>
+        {
+          updatedDate && (
+            <>
+              <span class="meta-sep">·</span>
+              <span>更新于 {formatDate(updatedDate)}</span>
+            </>
+          )
+        }
+      </div>
+
+      <TagList tags={tags} />
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  <div class="post-nav">
+    <a href="/">← 返回首页</a>
+    {tags.length > 0 && <a href="/tags" style="float: right;">浏览全部标签 →</a>}
+  </div>
+</BaseLayout>

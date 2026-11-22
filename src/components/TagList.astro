@@ -1,0 +1,22 @@
+---
+/** 标签胶囊列表 */
+import { tagUrl } from '../utils/post';
+
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <div class="tag-list">
+      {tags.map((tag) => (
+        <a class="tag" href={tagUrl(tag)}>
+          #{tag}
+        </a>
+      ))}
+    </div>
+  )
+}

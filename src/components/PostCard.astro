@@ -1,0 +1,33 @@
+---
+/** 文章列表里的一张卡片 */
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, getReadingTime, isoDate } from '../utils/post';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+const minutes = getReadingTime(post.body);
+---
+
+<a class="post-card" href={`/posts/${post.id}/`}>
+  <h3 class="post-card__title">{title}</h3>
+
+  {description && <p class="post-card__desc">{description}</p>}
+
+  <div class="post-card__meta">
+    <time datetime={isoDate(pubDate)}>{formatDate(pubDate)}</time>
+    <span class="meta-sep">·</span>
+    <span>{minutes} 分钟阅读</span>
+    {
+      tags.length > 0 && (
+        <>
+          <span class="meta-sep">·</span>
+          <span>{tags.map((tag) => `#${tag}`).join(' ')}</span>
+        </>
+      )
+    }
+  </div>
+</a>

@@ -1,0 +1,45 @@
+---
+/** 关于页：内容主要在 src/config.ts 和本文件里改 */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config';
+---
+
+<BaseLayout title="关于" description={`关于 ${siteConfig.author}`}>
+  <h1 class="page-title">关于</h1>
+  <p class="page-subtitle">一个用来放笔记的地方</p>
+
+  <div class="prose">
+    <p>
+      你好，我是 <strong>{siteConfig.author}</strong>。这里记录一些学习过程中的想法、
+      踩过的坑和折腾过的小项目。
+    </p>
+
+    <h2>写点什么</h2>
+    <ul>
+      <li>硬件与嵌入式调试记录</li>
+      <li>工具、脚本与自动化</li>
+      <li>读书笔记</li>
+    </ul>
+
+    <h2>联系方式</h2>
+    <ul>
+      {siteConfig.email && <li>邮箱：<a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>}
+      {
+        siteConfig.socials.map((item) => (
+          <li>
+            {item.label}：
+            <a href={item.url} target="_blank" rel="noopener">
+              {item.url}
+            </a>
+          </li>
+        ))
+      }
+      {!siteConfig.email && siteConfig.socials.length === 0 && <li>还没填，去 src/config.ts 里加吧。</li>}
+    </ul>
+
+    <blockquote>
+      这个页面就是个普通页面，想改成什么样都行，直接编辑
+      <code>src/pages/about.astro</code>。
+    </blockquote>
+  </div>
+</BaseLayout>
