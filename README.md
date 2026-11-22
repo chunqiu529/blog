@@ -87,7 +87,26 @@ tags:
 - 访问统计（Cloudflare Web Analytics）
 - RSS 订阅
 
-## 部署（第二阶段）
+## 部署（托管在 GitHub Pages）
 
-纯静态站点，推荐 **Cloudflare Pages**：把仓库推到 GitHub，在 Cloudflare 控制台里连上仓库，
-构建命令填 `npm run build`，输出目录填 `dist`，之后每次 `git push` 都会自动更新站点，免费且带 HTTPS。
+站点已经配好自动部署：**只要把改动推到 GitHub 的 `main` 分支，GitHub 会自动构建并发布**，大约 1–2 分钟。
+
+```bash
+git add -A
+git commit -m "更新文章"
+git push
+```
+
+访问地址：<https://chunqiu529.github.io>
+
+关键配置（已经做好了，知道位置就行）：
+
+| 位置 | 内容 |
+| --- | --- |
+| 仓库名 | `chunqiu529.github.io`（必须叫这个，才能用根路径网址） |
+| `astro.config.mjs` 的 `site` | `https://chunqiu529.github.io` |
+| `.github/workflows/deploy.yml` | 自动构建 + 发布的流水线 |
+| 仓库 Settings → Pages → Source | GitHub Actions |
+
+> 想换成国内更快的托管（例如腾讯云 EdgeOne Pages）时，代码不用改，只要换个平台重新配一遍构建命令
+> （`npm run build`，输出目录 `dist`）。
