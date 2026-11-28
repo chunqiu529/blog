@@ -89,7 +89,7 @@ tags:
 
 ## 部署（托管在 GitHub Pages）
 
-站点已经配好自动部署：**只要把改动推到 GitHub 的 `main` 分支，GitHub 会自动构建并发布**，大约 1–2 分钟。
+站点已经配好自动部署：**只要把改动推到 GitHub 的 `main` 分支，GitHub 会自动构建并发布**，大约 1 分钟。
 
 ```bash
 git add -A
@@ -97,16 +97,34 @@ git commit -m "更新文章"
 git push
 ```
 
-访问地址：<https://chunqiu529.github.io>
+访问地址：<https://chunqiu529.github.io/blog/>
+
+> 博客放在 `/blog/` 子路径下，根路径 `https://chunqiu529.github.io/` 空着，
+> 以后可以在那里放别的项目（再建一个名为 `chunqiu529.github.io` 的仓库即可）。
 
 关键配置（已经做好了，知道位置就行）：
 
 | 位置 | 内容 |
 | --- | --- |
-| 仓库名 | `chunqiu529.github.io`（必须叫这个，才能用根路径网址） |
-| `astro.config.mjs` 的 `site` | `https://chunqiu529.github.io` |
+| 仓库 | `chunqiu529/blog`（普通名字 → 发布到 `/blog/` 子路径） |
+| `astro.config.mjs` | `site: 'https://chunqiu529.github.io'`、`base: '/blog'` |
 | `.github/workflows/deploy.yml` | 自动构建 + 发布的流水线 |
 | 仓库 Settings → Pages → Source | GitHub Actions |
 
-> 想换成国内更快的托管（例如腾讯云 EdgeOne Pages）时，代码不用改，只要换个平台重新配一遍构建命令
-> （`npm run build`，输出目录 `dist`）。
+### ⚠️ 写新页面时注意链接
+
+因为站点在子路径下，**所有站内链接都必须用 `withBase()` 包一层**，否则会 404：
+
+```astro
+---
+import { withBase } from '../utils/url';
+---
+
+<a href={withBase('/tags')}>标签</a>          <!-- ✅ 输出 /blog/tags -->
+<a href="/tags">标签</a>                       <!-- ❌ 输出 /tags，会 404 -->
+```
+
+标签链接统一走 `src/utils/post.ts` 里的 `tagUrl()`，它内部已经处理好了。
+
+> 想换子路径（比如 `/notes/`）或以后绑定自己的域名：改 `astro.config.mjs` 的 `base` / `site`
+> 并同步改仓库名即可，**页面代码不用动**。
