@@ -2,6 +2,8 @@
  * 文章相关的工具函数
  */
 
+import { withBase } from './url';
+
 /** 把日期格式化成 2026 年 11 月 22 日 */
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('zh-CN', {
@@ -30,5 +32,5 @@ export function getReadingTime(body?: string): number {
 
 /** 标签对应的链接地址（中文标签也能正确编码） */
 export function tagUrl(tag: string): string {
-  return `/tags/${encodeURIComponent(tag)}/`;
+  return withBase(`/tags/${encodeURIComponent(tag)}/`);
 }

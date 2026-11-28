@@ -2,6 +2,7 @@
 /** 文章列表里的一张卡片 */
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, getReadingTime, isoDate } from '../utils/post';
+import { withBase } from '../utils/url';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -12,7 +13,7 @@ const { title, description, pubDate, tags } = post.data;
 const minutes = getReadingTime(post.body);
 ---
 
-<a class="post-card" href={`/posts/${post.id}/`}>
+<a class="post-card" href={withBase(`/posts/${post.id}/`)}>
   <h3 class="post-card__title">{title}</h3>
 
   {description && <p class="post-card__desc">{description}</p>}

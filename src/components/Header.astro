@@ -2,6 +2,7 @@
 /** 顶部导航：站点名 + 菜单 + 主题切换 */
 import ThemeToggle from './ThemeToggle.astro';
 import { siteConfig } from '../config';
+import { withBase, isActivePath } from '../utils/url';
 
 const { pathname } = Astro.url;
 
@@ -10,19 +11,19 @@ const links = [
   { href: '/tags', label: '标签' },
   { href: '/about', label: '关于' },
 ];
-
-const isActive = (href: string) =>
-  href === '/' ? pathname === '/' : pathname.startsWith(href);
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="site-title" href="/">{siteConfig.title}</a>
+    <a class="site-title" href={withBase('/')}>{siteConfig.title}</a>
 
     <nav class="site-nav" aria-label="主导航">
       {
         links.map((link) => (
-          <a href={link.href} class:list={[{ active: isActive(link.href) }]}>
+          <a
+            href={withBase(link.href)}
+            class:list={[{ active: isActivePath(pathname, link.href) }]}
+          >
             {link.label}
           </a>
         ))

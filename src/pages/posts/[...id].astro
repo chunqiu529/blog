@@ -7,6 +7,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TagList from '../../components/TagList.astro';
 import { formatDate, getReadingTime, isoDate } from '../../utils/post';
+import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) =>
@@ -53,7 +54,7 @@ const minutes = getReadingTime(post.body);
   </article>
 
   <div class="post-nav">
-    <a href="/">← 返回首页</a>
-    {tags.length > 0 && <a href="/tags" style="float: right;">浏览全部标签 →</a>}
+    <a href={withBase('/')}>← 返回首页</a>
+    {tags.length > 0 && <a href={withBase('/tags')} style="float: right;">浏览全部标签 →</a>}
   </div>
 </BaseLayout>
